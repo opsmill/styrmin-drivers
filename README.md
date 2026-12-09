@@ -9,8 +9,8 @@ the deployment lifecycle.
 
 | Driver | Application | Helm chart |
 |--------|-------------|------------|
-| `infrahub` | Infrahub | `oci://registry.opsmill.io/opsmill/chart/infrahub` 4.33.2 |
-| `infrahub-enterprise` | Infrahub Enterprise | `oci://registry.opsmill.io/opsmill/chart/infrahub-enterprise` 4.19.2 |
+| `infrahub` | Infrahub 1.13 and later | `oci://registry.opsmill.io/opsmill/chart/infrahub` 5.0.0 |
+| `infrahub-enterprise` | Infrahub Enterprise 1.13 and later | `oci://registry.opsmill.io/opsmill/chart/infrahub-enterprise` 5.0.0 |
 | `infrahub-mcp` | Infrahub MCP server, for an existing Infrahub instance | `oci://registry.opsmill.io/opsmill/chart/infrahub-mcp` 0.1.0 |
 | `semaphore` | Semaphore UI for Ansible, Terraform and other tools | `https://semaphoreui.github.io/charts/semaphore` 16.0.11 |
 | `slurpit` | Slurpit network discovery and inventory | `oci://registry.opsmill.io/external/slurpit` 1.3.6 |
@@ -28,6 +28,14 @@ styrminctl drivers load-version https://github.com/opsmill/styrmin-drivers.git m
 
 [Load a driver](https://docs.styrmin.app/docs/drivers/loading-drivers) describes the
 other ways to load a driver and what happens after it is loaded.
+
+### Infrahub 1.12 and earlier
+
+The `infrahub` and `infrahub-enterprise` drivers use Redis as the Infrahub message bus
+and do not deploy RabbitMQ, so they support only Infrahub 1.13 and later. To deploy
+Infrahub 1.5 to 1.12, load both drivers from a commit that still deploys RabbitMQ, for
+example `608d796`. Styrmin keeps every driver version it has loaded and binds each
+deployment to the highest driver version that supports its Infrahub version.
 
 ## Before you deploy
 
