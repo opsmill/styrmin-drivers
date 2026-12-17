@@ -31,8 +31,8 @@ other ways to load a driver and what happens after it is loaded.
 
 ### Infrahub 1.12 and earlier
 
-The `infrahub` and `infrahub-enterprise` drivers use Redis as the Infrahub message bus
-and do not deploy RabbitMQ, so they support only Infrahub 1.13 and later. To deploy
+The `infrahub` and `infrahub-enterprise` drivers run the Infrahub message bus on the Valkey
+cache that the Infrahub chart installs, and do not deploy RabbitMQ, so they support only Infrahub 1.13 and later. To deploy
 Infrahub 1.5 to 1.12, load both drivers from a commit that still deploys RabbitMQ, for
 example `608d796`. Styrmin keeps every driver version it has loaded and binds each
 deployment to the highest driver version that supports its Infrahub version.
